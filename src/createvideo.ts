@@ -9,7 +9,8 @@ const height = 720;
 const fps = 30;
 const scrollSpeed = 2; // Adjust this value to change the scroll speed
 const lineHeight = 60; // Height of each line, adjust if needed
-const outputPath = path.join(__dirname, "scrolling_text_video.mp4");
+const outputfolder = path.join(__dirname, "tmp");
+const outputPath = path.join(outputfolder, "scrolling_text_video.mp4");
 const maxLineLength = 50; // Maximum length of each line
 
 // Function to read text from a file
@@ -50,7 +51,7 @@ function splitLongLine(line: string): string[] {
 }
 
 // Read scrolling text from the text file
-const lines = readTextFromFile(path.join(__dirname, "text.txt"));
+const lines = readTextFromFile(path.join(outputfolder, "text.txt"));
 
 // Calculate the required duration of the video based on text length
 const totalHeight = lines.length * lineHeight + height; // Total height the text needs to travel
@@ -87,7 +88,7 @@ async function generateFrames() {
   for (let i = 0; i < totalFrames; i++) {
     renderFrame(context, i);
     const buffer = canvas.toBuffer("image/png");
-    fs.writeFileSync(path.join(__dirname, `frame_${i}.png`), buffer);
+    fs.writeFileSync(path.join(outputfolder, `frame_${i}.png`), buffer);
   }
 }
 
@@ -96,7 +97,7 @@ function createVideoFromFrames() {
   return new Promise<void>((resolve, reject) => {
     ffmpeg()
       .setFfmpegPath(ffmpegPath as string)
-      .input(path.join(__dirname, "frame_%d.png"))
+      .input(path.join(outputfolder, "frame_%d.png"))
       .inputFPS(fps)
       .videoCodec("libx264")
       .outputOptions("-pix_fmt yuv420p")
@@ -114,7 +115,7 @@ function createVideoFromFrames() {
 }
 
 // Main function to generate video
-async function createScrollingTextVideo() {
+export async function createScrollingTextVideo() {
   console.log("Generating frames...");
   await generateFrames();
   console.log("Creating video from frames...");
@@ -124,12 +125,8 @@ async function createScrollingTextVideo() {
   // Cleanup frames
   const totalFrames = fps * duration;
   for (let i = 0; i < totalFrames; i++) {
-    fs.unlinkSync(path.join(__dirname, `frame_${i}.png`));
+    fs.unlinkSync(path.join(outputfolder, `frame_${i}.png`));
   }
 
   console.log("Scrolling text video created successfully!");
 }
-
-createScrollingTextVideo().catch((error) => {
-  console.error("Error:", error);
-});
