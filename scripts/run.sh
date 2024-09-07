@@ -1,7 +1,7 @@
 . ~/setawsenv.sh
 
 export AWS_REGION=eu-west-2
-export IMAGE_NAME=gptartwiter
+export IMAGE_NAME=gptartwriter
 
 npx esbuild src/* --outdir=dist/ --bundle --platform=node --loader:.node=file
 

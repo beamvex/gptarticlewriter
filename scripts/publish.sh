@@ -5,8 +5,8 @@
 # Variables - Update these with your specific details
 AWS_REGION="eu-west-2"  # Replace with your AWS region
 AWS_ACCOUNT_ID="512752756525"  # Replace with your AWS account ID
-REPOSITORY_NAME="gptartwiter"  # Replace with your ECR repository name
-IMAGE_NAME=gptartwiter
+REPOSITORY_NAME="gptartwriter"  # Replace with your ECR repository name
+IMAGE_NAME=gptartwriter
 IMAGE_TAG="latest"  # You can set this to a specific version, e.g., v1.0.0
 
 # Full URI for the ECR image
