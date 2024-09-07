@@ -3,7 +3,7 @@
 export AWS_REGION=eu-west-2
 export IMAGE_NAME=gptartwiter
 
-npx esbuild src/* --outdir=dist/ --bundle --platform=node
+npx esbuild src/* --outdir=dist/ --bundle --platform=node --loader:.node=file
 
 docker build . -t ${IMAGE_NAME}
 
