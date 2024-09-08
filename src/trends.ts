@@ -19,13 +19,17 @@ export async function getGoogleTrends(): Promise<void> {
     const data = JSON.parse(response.data.replace(")]}',", ""));
 
     // Get the list of trending searches
-    const trendingSearches =
-      data.default.trendingSearchesDays[0].trendingSearches;
+    data.default.trendingSearchesDays.forEach((day: any) => {
+      const trendingSearches = day.trendingSearches;
 
-    console.log("Today's Google Trends in the US:");
-    trendingSearches.forEach((search: any, index: number) => {
-      console.log(`${index + 1}. ${search.title.query}`);
+      trendingSearches.forEach((search: any) => {
+        search.articles.forEach((article: any) => {
+          console.log(article.title);
+        });
+      });
     });
+
+    //console.log(JSON.stringify(data, null, 2));
   } catch (error) {
     console.error("Error fetching Google Trends:", error);
   }
