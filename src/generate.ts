@@ -2,14 +2,12 @@ import axios from "axios";
 import { fstat, writeFileSync } from "fs";
 import path from "path";
 
-const outputfolder = path.join(__dirname, "tmp");
-
 const apiKey = process.env.GPT_API_KEY; // Replace with your OpenAI API key
 
 export async function generateArticle() {
   try {
     // Define the prompt to generate a clickbait title and an article
-    const prompt = `Write a clickbait title and a 1500-word long article in text format about an engaging topic. The article should be informative and engaging`;
+    const prompt = `Write a clickbait title and a 1500-word long article in json {title:"", content:""} format about an engaging topic. The article should be informative and engaging`;
 
     // Make a request to OpenAI's API
     const response = await axios.post(
@@ -37,7 +35,7 @@ export async function generateArticle() {
     const generatedArticle = response.data.choices[0].message.content;
 
     // Output the generated HTML article
-    writeFileSync(path.join(outputfolder, "text.txt"), generatedArticle);
+    writeFileSync("article.json", generatedArticle);
   } catch (error) {
     console.error("Error generating article:", error);
   }
