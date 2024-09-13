@@ -16,9 +16,13 @@ async function main() {
 
   console.log(topic);
 
-  const filename = await generateArticle(GPT_API_KEY, topic);
+  const res = await generateArticle(GPT_API_KEY, topic);
 
-  await uploadFileToS3("gptartwriter", filename, filename);
+  if (res) {
+    const { filename, textFilename } = res;
+    await uploadFileToS3("gptartwriter", filename, filename);
+    await uploadFileToS3("gptartwriter", textFilename, textFilename);
+  }
 }
 
 main();
