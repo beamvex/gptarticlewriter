@@ -38,6 +38,21 @@ COPY --from=huge /usr/lib/libglib-2.0.so.0 /usr/lib/
 COPY --from=huge /usr/lib/libfreetype.so.6 /usr/lib/
 COPY --from=huge /usr/lib/libjpeg.so.8 /usr/lib/
 COPY --from=huge /usr/lib/libgif.so.7 /usr/lib/
+COPY --from=huge /usr/lib/libfontconfig.so.1 /usr/lib/
+COPY --from=huge /usr/lib/libX11.so.6 /usr/lib/
+COPY --from=huge /usr/lib/libXext.so.6 /usr/lib/
+COPY --from=huge /usr/lib/libXrender.so.1 /usr/lib/
+COPY --from=huge /usr/lib/libxcb.so.1 /usr/lib/
+COPY --from=huge /usr/lib/libxcb-render.so.0 /usr/lib/
+COPY --from=huge /usr/lib/libxcb-shm.so.0 /usr/lib/
+COPY --from=huge /usr/lib/libpixman-1.so.0 /usr/lib/
+COPY --from=huge /usr/lib/libpangoft2-1.0.so.0 /usr/lib
+COPY --from=huge /usr/lib/libharfbuzz.so.0 /usr/lib
+COPY --from=huge /usr/lib/libgio-2.0.so.0 /usr/lib
+COPY --from=huge /usr/lib/libfribidi.so.0 /usr/lib
+COPY --from=huge /usr/lib/libffi.so.8 /usr/lib
+COPY --from=huge /usr/lib/libintl.so.8 /usr/lib
+COPY --from=huge /usr/lib/libpcre2-8.so.0 /usr/lib
 
 COPY tmp/Voodoo-3A-Unveiling-the-Secret-World-of-the-Ancient-Religion-That-is-Still-Alive-Today!.txt /
 
