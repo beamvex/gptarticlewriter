@@ -5,7 +5,9 @@ import { makeSafeS3Key } from "./utils";
 export async function generateArticle(
   apiKey: string,
   topic: string
-): Promise<{ filename: string; textFilename: string } | undefined> {
+): Promise<
+  { filename: string; textFilename: string; videofilename: string } | undefined
+> {
   try {
     // Define the prompt to generate a clickbait title and an article
     const prompt = `Write a clickbait title and a 1500-word long article about ${topic} in json with title, content keys using new line escapes about an engaging topic. The article should be informative and engaging. Please ensure you only respond with json.`;
@@ -53,7 +55,9 @@ export async function generateArticle(
 
     writeFileSync(textFilename, textFile);
 
-    return { filename, textFilename };
+    const videofilename = makeSafeS3Key(title) + ".mp4";
+
+    return { filename, textFilename, videofilename };
   } catch (error) {
     console.error("Error generating article:", error);
   }

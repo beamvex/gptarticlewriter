@@ -1,3 +1,4 @@
+import { createScrollingTextVideo } from "./createvideo";
 import { generateArticle } from "./generate";
 import { getParameter } from "./parameters";
 import { uploadFileToS3 } from "./s3";
@@ -19,9 +20,10 @@ async function main() {
   const res = await generateArticle(GPT_API_KEY, topic);
 
   if (res) {
-    const { filename, textFilename } = res;
+    const { filename, textFilename, videofilename } = res;
     await uploadFileToS3("gptartwriter", filename, filename);
     await uploadFileToS3("gptartwriter", textFilename, textFilename);
+    await createScrollingTextVideo(textFilename, videofilename);
   }
 }
 

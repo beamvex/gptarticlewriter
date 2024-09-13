@@ -2,15 +2,12 @@ import { createCanvas, CanvasRenderingContext2D } from "canvas";
 import ffmpeg from "fluent-ffmpeg";
 import ffmpegPath from "ffmpeg-static";
 import fs from "fs";
-import path from "path";
 
 const width = 1280;
 const height = 720;
 const fps = 30;
 const scrollSpeed = 2; // Adjust this value to change the scroll speed
 const lineHeight = 60; // Height of each line, adjust if needed
-const outputfolder = path.join(__dirname, "tmp");
-const outputPath = path.join(outputfolder, "scrolling_text_video.mp4");
 const maxLineLength = 50; // Maximum length of each line
 
 // Function to read text from a file
@@ -50,15 +47,12 @@ function splitLongLine(line: string): string[] {
   return lines;
 }
 
-// Read scrolling text from the text file
-const lines = readTextFromFile(path.join(outputfolder, "text.txt"));
-
-// Calculate the required duration of the video based on text length
-const totalHeight = lines.length * lineHeight + height; // Total height the text needs to travel
-const duration = Math.ceil(totalHeight / scrollSpeed / fps); // Duration in seconds
-
 // Function to render a frame with vertically scrolling text
-function renderFrame(context: CanvasRenderingContext2D, frameNumber: number) {
+function renderFrame(
+  context: CanvasRenderingContext2D,
+  frameNumber: number,
+  lines: string[]
+) {
   context.clearRect(0, 0, width, height);
   context.fillStyle = "black";
   context.fillRect(0, 0, width, height);
@@ -80,30 +74,30 @@ function renderFrame(context: CanvasRenderingContext2D, frameNumber: number) {
 }
 
 // Function to generate frames and save them as PNGs
-async function generateFrames() {
+async function generateFrames(lines: string[], duration: number) {
   const canvas = createCanvas(width, height);
   const context = canvas.getContext("2d");
 
   const totalFrames = fps * duration;
   for (let i = 0; i < totalFrames; i++) {
-    renderFrame(context, i);
+    renderFrame(context, i, lines);
     const buffer = canvas.toBuffer("image/png");
-    fs.writeFileSync(path.join(outputfolder, `frame_${i}.png`), buffer);
+    fs.writeFileSync(`frame_${i}.png`, buffer);
   }
 }
 
 // Function to create a video from the generated frames
-function createVideoFromFrames() {
+function createVideoFromFrames(videofilename: string) {
   return new Promise<void>((resolve, reject) => {
     ffmpeg()
       .setFfmpegPath(ffmpegPath as string)
-      .input(path.join(outputfolder, "frame_%d.png"))
+      .input("frame_%d.png")
       .inputFPS(fps)
       .videoCodec("libx264")
       .outputOptions("-pix_fmt yuv420p")
-      .output(outputPath)
+      .output(videofilename)
       .on("end", () => {
-        console.log("Video creation completed:", outputPath);
+        console.log("Video creation completed:", videofilename);
         resolve();
       })
       .on("error", (err) => {
@@ -115,17 +109,27 @@ function createVideoFromFrames() {
 }
 
 // Main function to generate video
-export async function createScrollingTextVideo() {
+export async function createScrollingTextVideo(
+  filename: string,
+  videofilename: string
+) {
+  // Read scrolling text from the text file
+  const lines = readTextFromFile(filename);
+
+  // Calculate the required duration of the video based on text length
+  const totalHeight = lines.length * lineHeight + height; // Total height the text needs to travel
+  const duration = Math.ceil(totalHeight / scrollSpeed / fps); // Duration in seconds
+
   console.log("Generating frames...");
-  await generateFrames();
+  await generateFrames(lines, duration);
   console.log("Creating video from frames...");
-  await createVideoFromFrames();
+  await createVideoFromFrames(videofilename);
   console.log("Cleaning up temporary frames...");
 
   // Cleanup frames
   const totalFrames = fps * duration;
   for (let i = 0; i < totalFrames; i++) {
-    fs.unlinkSync(path.join(outputfolder, `frame_${i}.png`));
+    fs.unlinkSync(`frame_${i}.png`);
   }
 
   console.log("Scrolling text video created successfully!");
