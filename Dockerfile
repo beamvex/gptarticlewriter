@@ -53,6 +53,14 @@ COPY --from=huge /usr/lib/libfribidi.so.0 /usr/lib
 COPY --from=huge /usr/lib/libffi.so.8 /usr/lib
 COPY --from=huge /usr/lib/libintl.so.8 /usr/lib
 COPY --from=huge /usr/lib/libpcre2-8.so.0 /usr/lib
+COPY --from=huge /usr/lib/libbz2.so.1 /usr/lib
+COPY --from=huge /usr/lib/libbrotlidec.so.1 /usr/lib
+COPY --from=huge /usr/lib/libexpat.so.1 /usr/lib
+COPY --from=huge /usr/lib/libXau.so.6 /usr/lib
+COPY --from=huge /usr/lib/libXdmcp.so.6 /usr/lib
+COPY --from=huge /usr/lib/libgraphite2.so.3 /usr/lib
+COPY --from=huge /usr/lib/libgmodule-2.0.so.0 /usr/lib
+COPY --from=huge /lib/libmount.so.1 /usr/lib
 
 COPY tmp/Voodoo-3A-Unveiling-the-Secret-World-of-the-Ancient-Religion-That-is-Still-Alive-Today!.txt /
 
