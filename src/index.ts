@@ -10,13 +10,15 @@ async function main() {
 
   const trends = await getTrends();
 
-  Object.keys(trends).map((key, i) => {
-    console.log(i, key);
-  });
+  const keys = Object.keys(trends);
 
-  //const filename = await generateArticle(GPT_API_KEY);
+  const topic = keys[Math.floor(Math.random() * keys.length - 1)];
 
-  //await uploadFileToS3("gptartwriter", filename, filename);
+  console.log(topic);
+
+  const filename = await generateArticle(GPT_API_KEY, topic);
+
+  await uploadFileToS3("gptartwriter", filename, filename);
 }
 
 main();
