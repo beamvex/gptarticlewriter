@@ -1,4 +1,4 @@
-FROM node:22-alpine
+FROM node:22-alpine as huge
 
 RUN apk add --update --no-cache \
     make \
@@ -18,5 +18,12 @@ RUN npm install
 RUN npm install ts-node -g
 
 COPY tsconfig.json /
+
+FROM node:22-alpine
+
+COPY package.json /
+
+COPY tsconfig.json /
+COPY --from=huge /node_modules /node_modules/
 
 COPY src/* /
