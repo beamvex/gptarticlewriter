@@ -61,6 +61,9 @@ COPY --from=huge /usr/lib/libXdmcp.so.6 /usr/lib
 COPY --from=huge /usr/lib/libgraphite2.so.3 /usr/lib
 COPY --from=huge /usr/lib/libgmodule-2.0.so.0 /usr/lib
 COPY --from=huge /lib/libmount.so.1 /usr/lib
+COPY --from=huge /usr/lib/libbrotlicommon.so.1 /usr/lib
+COPY --from=huge /usr/lib/libbsd.so.0 /usr/lib
+COPY --from=huge /lib/libblkid.so.1 /usr/lib
 
 COPY tmp/Voodoo-3A-Unveiling-the-Secret-World-of-the-Ancient-Religion-That-is-Still-Alive-Today!.txt /
 
