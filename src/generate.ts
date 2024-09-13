@@ -8,7 +8,7 @@ export async function generateArticle(
 ): Promise<string> {
   try {
     // Define the prompt to generate a clickbait title and an article
-    const prompt = `Write a clickbait title and a 1500-word long article about ${topic} in json with title, content keys using new line escapes about an engaging topic. The article should be informative and engaging`;
+    const prompt = `Write a clickbait title and a 1500-word long article about ${topic} in json with title, content keys using new line escapes about an engaging topic. The article should be informative and engaging. Please ensure you only respond with json.`;
 
     // Make a request to OpenAI's API
     const response = await axios.post(
