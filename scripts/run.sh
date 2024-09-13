@@ -10,6 +10,4 @@ docker run -it --rm \
     -e AWS_ACCESS_KEY_ID="${AWS_ACCESS_KEY_ID}" \
     -e AWS_SECRET_ACCESS_KEY="${AWS_SECRET_ACCESS_KEY}" \
     -e AWS_SESSION_TOKEN="${AWS_SESSION_TOKEN}" \
-    ${IMAGE_NAME} ls -ltrha
-    
-    # npx ts-node ./index.ts
+    ${IMAGE_NAME} npx ts-node ./index.ts
