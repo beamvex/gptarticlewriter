@@ -3,7 +3,7 @@
 export AWS_REGION=eu-west-2
 export IMAGE_NAME=gptartwriter
 
-docker build . -t ${IMAGE_NAME}
+docker build . --rm -t ${IMAGE_NAME}
 
 docker run -it --rm \
     -e AWS_REGION="${AWS_REGION}" \
