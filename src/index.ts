@@ -5,7 +5,7 @@ import { uploadFileToS3 } from "./s3";
 import { getTrends } from "./trends";
 
 async function main() {
-  const test = true;
+  const test = false;
 
   if (test) {
     const testFile =
@@ -36,6 +36,7 @@ async function main() {
     await uploadFileToS3("gptartwriter", filename, filename);
     await uploadFileToS3("gptartwriter", textFilename, textFilename);
     await createScrollingTextVideo(textFilename, videofilename);
+    await uploadFileToS3("gptartwriter", videofilename, videofilename);
   }
 }
 
