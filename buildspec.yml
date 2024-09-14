@@ -5,6 +5,7 @@ phases:
     commands:
       - echo Logging in to Amazon ECR...
       - aws --version
+      - docker
       # Get the login command from ECR and execute it directly
       - $(aws ecr get-login-password --region eu-west-2 | docker login --username AWS --password-stdin 512752756525.dkr.ecr.eu-west-2.amazonaws.com)
       - REPOSITORY_URI=512752756525.dkr.ecr.eu-west-2.amazonaws.com/gptartwriter
