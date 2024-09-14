@@ -13,6 +13,8 @@ async function main() {
     const testVideo =
       "Voodoo-3A-Unveiling-the-Secret-World-of-the-Ancient-Religion-That-is-Still-Alive-Today!.mp4";
     await createScrollingTextVideo(testFile, testVideo);
+    await uploadFileToS3("gptartwriter", testVideo, testVideo);
+
     return;
   }
   const GPT_API_KEY = (await getParameter("/articlewriter/GPT-KEY")) ?? "";

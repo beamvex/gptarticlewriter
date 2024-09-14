@@ -67,6 +67,8 @@ RUN npm install ts-node -g
 
 COPY --from=huge /lib/*.so.* /usr/lib/
 COPY --from=huge /usr/lib/*.so.* /usr/lib/
+COPY --from=huge /usr/share/fontconfig /usr/share/fontconfig/
+
 
 COPY tmp/Voodoo-3A-Unveiling-the-Secret-World-of-the-Ancient-Religion-That-is-Still-Alive-Today!.txt /
 
