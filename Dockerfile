@@ -8,6 +8,4 @@ COPY tsconfig.json /
 
 RUN npm install ts-node -g
 
-COPY tmp/Voodoo-3A-Unveiling-the-Secret-World-of-the-Ancient-Religion-That-is-Still-Alive-Today!.txt /
-
 COPY src/* /
