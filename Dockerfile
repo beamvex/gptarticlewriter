@@ -67,6 +67,7 @@ RUN npm install ts-node -g
 
 COPY --from=huge /lib/*.so.* /usr/lib/
 COPY --from=huge /usr/lib/*.so.* /usr/lib/
+COPY --from=huge /etc/fonts /etc/fonts/
 COPY --from=huge /usr/share/fontconfig /usr/share/fontconfig/
 
 
