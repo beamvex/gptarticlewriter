@@ -1,5 +1,10 @@
 version: 0.2
 
+env:
+  image: aws/codebuild/standard:6.0
+  compute_type: BUILD_GENERAL1_SMALL
+  privileged_mode: true # Required to run Docker
+
 phases:
   pre_build:
     commands:
