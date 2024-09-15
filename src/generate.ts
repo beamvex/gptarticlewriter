@@ -64,7 +64,13 @@ export async function generateArticle(
 
     const videofilename = makeSafeS3Key(title) + ".mp4";
 
-    return { filename, textFilename, videofilename, title, content };
+    return {
+      filename,
+      textFilename,
+      videofilename,
+      title,
+      content: generatedArticle["content"],
+    };
   } catch (error) {
     console.error("Error generating article:", error);
   }
