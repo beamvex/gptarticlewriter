@@ -6,7 +6,14 @@ export async function generateArticle(
   apiKey: string,
   topic: string
 ): Promise<
-  { filename: string; textFilename: string; videofilename: string } | undefined
+  | {
+      filename: string;
+      textFilename: string;
+      videofilename: string;
+      title: string;
+      content: string;
+    }
+  | undefined
 > {
   try {
     // Define the prompt to generate a clickbait title and an article
@@ -57,7 +64,7 @@ export async function generateArticle(
 
     const videofilename = makeSafeS3Key(title) + ".mp4";
 
-    return { filename, textFilename, videofilename };
+    return { filename, textFilename, videofilename, title, content };
   } catch (error) {
     console.error("Error generating article:", error);
   }

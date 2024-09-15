@@ -3,21 +3,16 @@ import { generateArticle } from "./generate";
 import { getParameter } from "./parameters";
 import { uploadFileToS3 } from "./s3";
 import { getTrends } from "./trends";
+import { openAuthLogin, uploadVideo } from "./uploadvideo";
 
 async function main() {
-  const test = false;
-
-  if (test) {
-    const testFile =
-      "Voodoo-3A-Unveiling-the-Secret-World-of-the-Ancient-Religion-That-is-Still-Alive-Today!.txt";
-    const testVideo =
-      "Voodoo-3A-Unveiling-the-Secret-World-of-the-Ancient-Religion-That-is-Still-Alive-Today!.mp4";
-    await createScrollingTextVideo(testFile, testVideo);
-    await uploadFileToS3("gptartwriter", testVideo, testVideo);
-
-    return;
-  }
   const GPT_API_KEY = (await getParameter("/articlewriter/GPT-KEY")) ?? "";
+
+  const CLIENT_ID = (await getParameter("/articlewriter/VIDEO_API_KEY")) ?? "";
+  const CLIENT_SECRET =
+    (await getParameter("/articlewriter/VIDEO_API_SEC")) ?? "";
+
+  const oauth = openAuthLogin(CLIENT_ID, CLIENT_SECRET);
 
   console.log("GPT_API_KEY", GPT_API_KEY);
 
@@ -32,11 +27,12 @@ async function main() {
   const res = await generateArticle(GPT_API_KEY, topic);
 
   if (res) {
-    const { filename, textFilename, videofilename } = res;
+    const { filename, textFilename, videofilename, title, content } = res;
     await uploadFileToS3("gptartwriter", filename, filename);
     await uploadFileToS3("gptartwriter", textFilename, textFilename);
     await createScrollingTextVideo(textFilename, videofilename);
     await uploadFileToS3("gptartwriter", videofilename, videofilename);
+    await uploadVideo(videofilename, title, content, oauth);
   }
 }
 
