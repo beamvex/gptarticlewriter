@@ -1,6 +1,6 @@
 import { google } from "googleapis";
 import { OAuth2Client } from "google-auth-library";
-import open from "open";
+import * as open from "open";
 import * as fs from "fs";
 import * as readline from "readline";
 
@@ -32,7 +32,7 @@ const getAuthUrl = (oauth2Client: OAuth2Client) => {
 const getAccessToken = async (oauth2Client: OAuth2Client) => {
   const authUrl = getAuthUrl(oauth2Client);
   console.log("Authorize this app by visiting this url:", authUrl);
-  await open(authUrl);
+  await open.default(authUrl);
 
   const rl = readline.createInterface({
     input: process.stdin,
