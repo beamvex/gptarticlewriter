@@ -11,7 +11,8 @@ async function main() {
   const CLIENT_ID = (await getParameter("/articlewriter/VIDEO_API_KEY")) ?? "";
   const CLIENT_SECRET =
     (await getParameter("/articlewriter/VIDEO_API_SEC")) ?? "";
-
+  const REFRESH_TOKEN =
+    (await getParameter("/articlewriter/VIDEO_REFRESH")) ?? "";
   const oauth = openAuthLogin(CLIENT_ID, CLIENT_SECRET);
 
   console.log("GPT_API_KEY", GPT_API_KEY);
@@ -32,7 +33,7 @@ async function main() {
     await uploadFileToS3("gptartwriter", textFilename, textFilename);
     await createScrollingTextVideo(textFilename, videofilename);
     await uploadFileToS3("gptartwriter", videofilename, videofilename);
-    await uploadVideo(videofilename, title, content, oauth);
+    await uploadVideo(videofilename, title, content, oauth, REFRESH_TOKEN);
   }
 }
 

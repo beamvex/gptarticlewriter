@@ -1,0 +1,1 @@
+https://accounts.google.com/o/oauth2/v2/auth?scope=https://www.googleapis.com/auth/youtube.upload&access_type=offline&include_granted_scopes=true&response_type=code&state=state_parameter_passthrough_value&redirect_uri=https%3A//localhost/recv&client_id=775015757760-6c5vkp027oja05237vdo04h7n0lsgbns.apps.googleusercontent.com

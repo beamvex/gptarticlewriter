@@ -6,6 +6,6 @@ RUN npm install
 
 COPY tsconfig.json /
 
-RUN npm install ts-node -g
+COPY src/* /src/
 
-COPY src/* /
+RUN npx tsc
