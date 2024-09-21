@@ -80,6 +80,7 @@ async function generateFrames(lines: string[], duration: number) {
 
   const totalFrames = fps * duration;
   for (let i = 0; i < totalFrames; i++) {
+    console.log("Creating Frame", i, "of", totalFrames);
     renderFrame(context, i, lines);
     const buffer = canvas.toBuffer("image/png");
     fs.writeFileSync(`frame_${i}.png`, buffer);
