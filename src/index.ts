@@ -1,9 +1,19 @@
+import { generateImage } from "./createImage";
 import { createScrollingTextVideo } from "./createvideo";
 import { generateArticle } from "./generate";
 import { getParameter } from "./parameters";
 import { uploadFileToS3 } from "./s3";
 import { getTrends } from "./trends";
 import { openAuthLogin, uploadVideo } from "./uploadvideo";
+import { getFullDateTimeString } from "./utils";
+
+// Generate a random HSL color
+const getRandomHslColor = (): string => {
+  const h = Math.floor(Math.random() * 360);
+  const s = Math.floor(Math.random() * 100);
+  const l = Math.floor(Math.random() * 100);
+  return `hsl(${h}, ${s}%, ${l}%)`;
+};
 
 async function main() {
   const GPT_API_KEY = (await getParameter("/articlewriter/GPT-KEY")) ?? "";
@@ -16,6 +26,23 @@ async function main() {
   const oauth = openAuthLogin(CLIENT_ID, CLIENT_SECRET);
 
   console.log("GPT_API_KEY", GPT_API_KEY);
+
+  const testImageGen = true;
+
+  if (testImageGen) {
+    await generateImage(
+      GPT_API_KEY,
+      `Image of a photo realistic shocked hot young white blonde lady in office attire on looking to her left with the hsl colour background ${getRandomHslColor()}`,
+      `thumbnail-background.png`
+    );
+    await uploadFileToS3(
+      "gptartwriter",
+      `thumbnail-background-${getFullDateTimeString()}.png`,
+      `thumbnail-background.png`
+    );
+
+    return;
+  }
 
   const trends = await getTrends();
 
