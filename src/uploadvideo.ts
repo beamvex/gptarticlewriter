@@ -3,6 +3,7 @@ import { OAuth2Client } from "google-auth-library";
 const open = import("open");
 import * as fs from "fs";
 import * as readline from "readline";
+import { redis } from "googleapis/build/src/apis/redis";
 
 export function openAuthLogin(
   CLIENT_ID: string,
@@ -51,7 +52,8 @@ export const uploadVideo = async (
   title: string,
   description: string,
   oauth2Client: OAuth2Client,
-  refreshtoken: string
+  refreshtoken: string,
+  thumbnailPath: string
 ) => {
   await getAccessToken(oauth2Client, refreshtoken);
 
@@ -86,4 +88,13 @@ export const uploadVideo = async (
   );
 
   console.log("Video uploaded successfully:", res.data);
+
+  if (res && res.data && res.data.id) {
+    const response = await youtube.thumbnails.set({
+      videoId: res.data.id,
+      media: {
+        body: fs.createReadStream(thumbnailPath),
+      },
+    });
+  }
 };

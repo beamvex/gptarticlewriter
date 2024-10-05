@@ -2,6 +2,7 @@ import { generateImage } from "./createImage";
 import { createScrollingTextVideo } from "./createvideo";
 import { generateArticle } from "./generate";
 import { getParameter } from "./parameters";
+import { createThumbnail, resizeImage } from "./resize";
 import { uploadFileToS3 } from "./s3";
 import { getTrends } from "./trends";
 import { openAuthLogin, uploadVideo } from "./uploadvideo";
@@ -27,23 +28,6 @@ async function main() {
 
   console.log("GPT_API_KEY", GPT_API_KEY);
 
-  const testImageGen = true;
-
-  if (testImageGen) {
-    await generateImage(
-      GPT_API_KEY,
-      `Image of a photo realistic shocked hot young white blonde lady in office attire on looking to her left with the hsl colour background ${getRandomHslColor()}`,
-      `thumbnail-background.png`
-    );
-    await uploadFileToS3(
-      "gptartwriter",
-      `thumbnail-background-${getFullDateTimeString()}.png`,
-      `thumbnail-background.png`
-    );
-
-    return;
-  }
-
   const trends = await getTrends();
 
   const keys = Object.keys(trends);
@@ -60,7 +44,36 @@ async function main() {
     await uploadFileToS3("gptartwriter", textFilename, textFilename);
     await createScrollingTextVideo(textFilename, videofilename);
     await uploadFileToS3("gptartwriter", videofilename, videofilename);
-    await uploadVideo(videofilename, title, content, oauth, REFRESH_TOKEN);
+
+    await generateImage(
+      GPT_API_KEY,
+      `Image of a photo realistic shocked hot young white blonde lady in office attire on looking to her left with the hsl colour background ${getRandomHslColor()}`,
+      `thumbnail-background.png`
+    );
+    await uploadFileToS3(
+      "gptartwriter",
+      `thumbnail-background-${getFullDateTimeString()}.png`,
+      `thumbnail-background.png`
+    );
+
+    createThumbnail(`thumbnail-background.png`, `thumbnail-base.png`, title);
+
+    await uploadFileToS3(
+      "gptartwriter",
+      `thumbnail-base-${getFullDateTimeString()}.png`,
+      `thumbnail-base.png`
+    );
+
+    resizeImage(`thumbnail-base.png`, `thumbnail.png`, 1280, 720);
+
+    await uploadVideo(
+      videofilename,
+      title,
+      content,
+      oauth,
+      REFRESH_TOKEN,
+      `thumbnail.png`
+    );
   }
 }
 
